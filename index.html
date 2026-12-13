@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kedy Beauty Salon & Spa</title>
+    <meta name="description" content="A House to Glamor. Experience premium beauty and spa treatments at Kedy Beauty Salon & Spa. Book via Telegram or Call.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#e8aeb7',       /* Soft brand pink */
+                            dark: '#050505',       /* Deep dark background */
+                            surface: '#111111',    /* Dark surface for cards */
+                            glowPink: '#ff2a85',   /* Neon pink glow */
+                            glowPurple: '#b026ff', /* Neon purple glow */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-pink': '0 0 20px rgba(255, 42, 133, 0.4)',
+                        'glow-hover': '0 0 30px rgba(255, 42, 133, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #050505; 
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        /* Logo Silhouette */
+        .logo-silhouette {
+            background-color: white;
+            border: 4px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo-silhouette svg {
+            width: 70%;
+            height: 70%;
+            fill: black;
+        }
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 42, 133, 0.15);
+        }
+        
+        /* Native App Page Transitions */
+        .page-section { display: none; animation: fadeInUp 0.4s ease-out forwards; }
+        .page-section.active { display: block; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-item.active { color: #ff2a85; text-shadow: 0 0 10px rgba(255, 42, 133, 0.5); }
+
+        /* Premium Glassmorphism Card */
+        .premium-card {
+            background: rgba(17, 17, 17, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 42, 133, 0.4);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 42, 133, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .premium-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 40px 70px -15px rgba(0, 0, 0, 0.9), 0 0 60px rgba(255, 42, 133, 0.2);
+            border-top: 1px solid rgba(255, 42, 133, 0.8);
+        }
+
+        /* Glowing Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #ff2a85 0%, #b026ff 100%);
+            box-shadow: 0 0 20px rgba(255, 42, 133, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+        .btn-glow:hover::before { left: 100%; }
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 42, 133, 0.6), 0 0 15px rgba(176, 38, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Typewriter Effect */
+        .typewriter-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 2px;
+            animation: typing 3.5s steps(40, end) infinite alternate;
+        }
+        @keyframes typing {
+            0% { width: 0 }
+            40% { width: 100% }
+            60% { width: 100% }
+            100% { width: 0 }
+        }
+
+        /* Glowing Orbs Background */
+        .glow-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,42,133,0.15) 0%, rgba(176,38,255,0.05) 50%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased pb-16 md:pb-0">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass-nav h-16 md:h-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 rounded-full logo-silhouette shadow-glow-pink">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg font-bold tracking-wider leading-none text-white">KEDY</h1>
+                    <p class="text-[9px] tracking-widest uppercase text-brand-pink mt-1">Beauty Salon & Spa</p>
+                </div>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#" onclick="navigateTo('home')" id="desk-nav-home" class="nav-link text-brand-glowPink transition hover:text-brand-glowPink">Home</a>
+                <a href="#" onclick="navigateTo('services')" id="desk-nav-services" class="nav-link text-gray-400 hover:text-white transition">Services</a>
+                <a href="#" onclick="navigateTo('gallery')" id="desk-nav-gallery" class="nav-link text-gray-400 hover:text-white transition">Gallery</a>
+                <a href="#" onclick="navigateTo('contact')" id="desk-nav-contact" class="nav-link text-gray-400 hover:text-white transition">Contact</a>
+            </div>
+
+            <!-- Desktop CTA -->
+            <a href="https://t.me/KedyBeautyAdmin" target="_blank" class="hidden md:flex items-center gap-2 btn-glow text-white px-6 py-2.5 rounded-full text-sm font-bold transition">
+                <i class="fa-brands fa-telegram text-lg"></i> Book Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active pt-16">
+        
+        <!-- HERO SECTION -->
+        <div class="relative px-4 py-16 md:py-24 flex flex-col items-center justify-center overflow-hidden">
+            <!-- Background Glow -->
+            <div class="glow-orb top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+            
+            <!-- PREMIUM HERO CARD -->
+            <div class="premium-card w-full max-w-5xl rounded-[2.5rem] overflow-hidden flex flex-col md:flex-row relative z-10">
+                
+                <!-- Left Side: Image -->
+                <div class="relative w-full md:w-5/12 h-64 md:h-auto overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80" alt="Kedy Beauty" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent md:bg-gradient-to-r md:from-transparent md:via-[#111111]/60 md:to-[#111111]"></div>
+                    <div class="absolute top-6 left-6 z-20">
+                        <span class="bg-black/50 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-crown text-brand-glowPink"></i> Premium Choice
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Side: Content -->
+                <div class="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center relative z-20">
+                    <!-- Rating -->
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex text-brand-glowPink text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-gray-400 text-sm font-medium border-l border-gray-600 pl-3">500+ Happy Clients</span>
+                    </div>
+
+                    <!-- Typewriter Heading -->
+                    <div class="mb-2">
+                        <h1 class="font-serif text-4xl md:text-5xl font-bold leading-tight flex flex-col">
+                            <span class="text-white">Welcome to</span>
+                            <span class="mt-2 text-glow" style="background: linear-gradient(to right, #ffffff, #ff2a85); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                <span class="typewriter-text">Kedy Beauty</span>
+                            </span>
+                        </h1>
+                    </div>
+
+                    <h2 class="font-serif text-xl md:text-2xl italic text-brand-pink mb-4">A House to Glamor</h2>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                        Experience premium beauty and spa treatments tailored just for you. 
+                        <span class="text-white font-medium">"Everyone is beautiful, we just make it obvious!"</span>
+                    </p>
+
+                    <!-- Features -->
+                    <div class="flex flex-wrap gap-4 mb-8 text-sm text-gray-300">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-spa text-brand-pink"></i> Expert Stylists</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-gem text-brand-pink"></i> Luxury Products</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-heart text-brand-pink"></i> Relaxing Vibe</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                        <a href="https://t.me/KedyBeautyAdmin" target="_blank" class="btn-glow flex-1 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-brands fa-telegram text-xl"></i> Book via Telegram
+                        </a>
+                        <a href="tel:+251116394720" class="flex-1 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm transition-all">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mt-4 flex items-center justify-center sm:justify-start gap-2 text-xs text-gray-500">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Infront of Gerji police station, Palm guest house 1st floor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOCIAL LINKS SECTION -->
+        <div class="px-4 pb-16 max-w-5xl mx-auto text-center relative z-10">
+            <p class="text-gray-400 mb-6 uppercase tracking-widest text-sm font-semibold">Connect with us</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="w-14 h-14 bg-brand-surface border border-white/10 rounded-2xl flex items-center justify-center hover:-translate-y-2 hover:border-brand-glowPink transition duration-300 shadow-lg">
+                    <i class="fa-brands fa-tiktok text-white text-2xl"></i>
+                </a>
+                <a href="https://t.me/KedyBeautyAdmin" class="w-14 h-14 bg-brand-surface border border-white/10 rounded-2xl flex items-center justify-center hover:-translate-y-2 hover:border-brand-glowPink transition duration-300 shadow-lg">
+                    <i class="fa-brands fa-telegram text-[#229ED9] text-2xl"></i>
+                </a>
+                <a href="#" class="w-14 h-14 bg-brand-surface border border-white/10 rounded-2xl flex items-center justify-center hover:-translate-y-2 hover:border-brand-glowPink transition duration-300 shadow-lg">
+                    <i class="fa-brands fa-instagram text-[#ee2a7b] text-2xl"></i>
+                </a>
+                <a href="#" class="w-14 h-14 bg-brand-surface border border-white/10 rounded-2xl flex items-center justify-center hover:-translate-y-2 hover:border-brand-glowPink transition duration-300 shadow-lg">
+                    <i class="fa-solid fa-location-dot text-[#4285F4] text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <section id="page-services" class="page-section pt-24 md:pt-32 pb-20 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Our Premium Menu</h3>
+            <div class="w-16 h-1 bg-brand-glowPink rounded-full mx-auto shadow-glow-pink"></div>
+            <p class="text-gray-400 mt-4 text-sm">Tap Telegram or Call to book instantly.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Service 1 -->
+            <div class="bg-brand-surface p-5 rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between hover:border-brand-glowPink/50 transition group">
+                <div class="flex items-center gap-4 mb-4 md:mb-0">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Signature Hair Styling</h4>
+                        <p class="text-brand-glowPink text-sm font-semibold mt-1">From 500 ETB</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <a href="https://t.me/KedyBeautyAdmin?text=Hello! I would like to book Signature Hair Styling." target="_blank" class="flex-1 md:flex-none bg-brand-glowPink/10 text-brand-glowPink px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-glowPink hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-telegram"></i> Book
+                    </a>
+                    <a href="tel:+251116394720" class="flex-1 md:flex-none bg-white/5 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-white/10 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="bg-brand-surface p-5 rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between hover:border-brand-glowPink/50 transition group">
+                <div class="flex items-center gap-4 mb-4 md:mb-0">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Full Body Massage</h4>
+                        <p class="text-brand-glowPink text-sm font-semibold mt-1">From 1200 ETB</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <a href="https://t.me/KedyBeautyAdmin?text=Hello! I would like to book a Full Body Massage." target="_blank" class="flex-1 md:flex-none bg-brand-glowPink/10 text-brand-glowPink px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-glowPink hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-telegram"></i> Book
+                    </a>
+                    <a href="tel:+251116394720" class="flex-1 md:flex-none bg-white/5 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-white/10 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-brand-surface p-5 rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between hover:border-brand-glowPink/50 transition group">
+                <div class="flex items-center gap-4 mb-4 md:mb-0">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Luxury Gel Manicure</h4>
+                        <p class="text-brand-glowPink text-sm font-semibold mt-1">From 400 ETB</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <a href="https://t.me/KedyBeautyAdmin?text=Hello! I would like to book a Luxury Gel Manicure." target="_blank" class="flex-1 md:flex-none bg-brand-glowPink/10 text-brand-glowPink px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-glowPink hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-telegram"></i> Book
+                    </a>
+                    <a href="tel:+251116394720" class="flex-1 md:flex-none bg-white/5 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-white/10 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 3: GALLERY ==================== -->
+    <section id="page-gallery" class="page-section pt-24 md:pt-32 pb-20 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Our Masterpieces</h3>
+            <div class="w-16 h-1 bg-brand-glowPink rounded-full mx-auto shadow-glow-pink"></div>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1516975080661-5a2a4b1c5c88?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+            <div class="relative group rounded-xl overflow-hidden aspect-square border border-white/10 hover:border-brand-glowPink/50 transition cursor-pointer"><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100"></div>
+        </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <section id="page-contact" class="page-section pt-24 md:pt-32 pb-20 px-4 max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Get in Touch</h3>
+            <div class="w-16 h-1 bg-brand-glowPink rounded-full mx-auto shadow-glow-pink"></div>
+        </div>
+
+        <div class="bg-brand-surface rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+            <div class="p-8 md:p-12 flex flex-col justify-center">
+                <ul class="space-y-8">
+                    <li class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-glowPink/10 flex items-center justify-center shrink-0 border border-brand-glowPink/20"><i class="fa-solid fa-location-dot text-brand-glowPink text-xl"></i></div>
+                        <div>
+                            <p class="font-bold text-white mb-1">Location</p>
+                            <p class="text-sm text-gray-400">Infront of Gerji police station<br>Palm guest house 1st floor</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-glowPink/10 flex items-center justify-center shrink-0 border border-brand-glowPink/20"><i class="fa-solid fa-phone text-brand-glowPink"></i></div>
+                        <div>
+                            <p class="font-bold text-white mb-1">Phone Numbers</p>
+                            <p class="text-sm text-gray-400">092 113 7217<br>011-639-47-20</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-glowPink/10 flex items-center justify-center shrink-0 border border-brand-glowPink/20"><i class="fa-brands fa-telegram text-brand-glowPink text-xl"></i></div>
+                        <div>
+                            <p class="font-bold text-white mb-1">Telegram</p>
+                            <a href="https://t.me/KedyBeautyAdmin" class="text-sm text-gray-400 hover:text-brand-glowPink underline transition">@KedyBeautyAdmin</a>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="mt-10 pt-8 border-t border-white/10 text-center">
+                    <p class="text-brand-pink italic font-serif text-xl mb-6">"Everyone is beautiful, We just make it obvious!"</p>
+                    <a href="#" class="inline-flex items-center gap-2 btn-glow text-white px-8 py-3.5 rounded-full text-sm font-bold w-full justify-center">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESKTOP FOOTER -->
+    <footer class="hidden md:block bg-brand-surface border-t border-brand-glowPink/20 pt-12 pb-8 px-4 mt-10">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full logo-silhouette shadow-glow-pink">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6 fill-black"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-serif text-xl font-bold tracking-wider text-white">KEDY</h1>
+                    <p class="text-[10px] tracking-widest uppercase text-brand-pink">Beauty Salon & Spa</p>
+                </div>
+            </div>
+            <p class="text-gray-400 text-sm mb-6">A House to Glamor.</p>
+            <div class="text-xs text-gray-500">&copy; 2024 Kedy Beauty Salon & Spa. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- MOBILE NATIVE BOTTOM NAVIGATION -->
+    <div class="md:hidden fixed bottom-0 w-full glass-nav border-t border-brand-glowPink/20 z-50 pb-safe">
+        <div class="flex justify-around items-center h-16 px-2">
+            <a href="#" onclick="navigateTo('home')" id="mob-nav-home" class="nav-item active flex flex-col items-center justify-center w-full h-full space-y-1 text-brand-glowPink">
+                <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] font-medium">Home</span>
+            </a>
+            <a href="#" onclick="navigateTo('services')" id="mob-nav-services" class="nav-item text-gray-400 flex flex-col items-center justify-center w-full h-full space-y-1">
+                <i class="fa-solid fa-spa text-lg"></i><span class="text-[10px] font-medium">Menu</span>
+            </a>
+            <a href="#" onclick="navigateTo('gallery')" id="mob-nav-gallery" class="nav-item text-gray-400 flex flex-col items-center justify-center w-full h-full space-y-1">
+                <i class="fa-regular fa-images text-lg"></i><span class="text-[10px] font-medium">Gallery</span>
+            </a>
+            <a href="#" onclick="navigateTo('contact')" id="mob-nav-contact" class="nav-item text-gray-400 flex flex-col items-center justify-center w-full h-full space-y-1">
+                <i class="fa-solid fa-location-dot text-lg"></i><span class="text-[10px] font-medium">Contact</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- SIMULATED ROUTING LOGIC -->
+    <script>
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            // Update Desktop Nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-brand-glowPink');
+                link.classList.add('text-gray-400');
+            });
+            const activeDeskLink = document.getElementById('desk-nav-' + pageId);
+            if(activeDeskLink) {
+                activeDeskLink.classList.add('text-brand-glowPink');
+                activeDeskLink.classList.remove('text-gray-400');
+            }
+
+            // Update Mobile Nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active', 'text-brand-glowPink');
+                item.classList.add('text-gray-400');
+            });
+            const activeMobLink = document.getElementById('mob-nav-' + pageId);
+            if(activeMobLink) {
+                activeMobLink.classList.add('active', 'text-brand-glowPink');
+                activeMobLink.classList.remove('text-gray-400');
+            }
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    </script>
+</body>
+</html>

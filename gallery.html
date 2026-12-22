@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Kedy Beauty</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #050505; color: #fff; margin: 0; padding: 20px; }
+    nav a { color: #ff2a85; margin: 0 10px; text-decoration: none; }
+    .grid { display: grid; gap: 16px; max-width: 800px; margin: 20px auto; }
+    .card { border: 1px solid #333; padding: 16px; border-radius: 12px; text-align: center; }
+    .card img { width: 100%; border-radius: 8px; }
+    .btn { background: #ff2a85; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+
+  <h1 style="text-align:center">Our Services</h1>
+  <div class="grid" id="service-list"></div>
+
+  <script>
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById('service-list');
+        data.services.forEach(s => {
+          list.innerHTML += `
+            <div class="card">
+              <img src="${s.img}" alt="${s.name}">
+              <h3>${s.name}</h3>
+              <p>${s.cat} • ${s.price}</p>
+              <a class="btn" href="https://t.me/KedyBeautyAdmin?text=Hello%20I%20want%20to%20book%20${encodeURIComponent(s.name)}" target="_blank">Book</a>
+            </div>`;
+        });
+      });
+  </script>
+</body>
+</html>

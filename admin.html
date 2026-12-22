@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Kedy Beauty</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #050505; color: #fff; margin: 0; padding: 20px; }
+    textarea { width: 100%; height: 300px; font-family: monospace; padding: 10px; border-radius: 8px; }
+    button { background: #ff2a85; color: #fff; padding: 12px 20px; border: none; border-radius: 8px; margin-top: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Admin Panel (Quick Edit)</h1>
+  <p>Edit the JSON data below, then copy it and update <code>data.json</code> in GitHub.</p>
+  <textarea id="json-box"></textarea>
+  <br>
+  <button onclick="saveData()">Save Preview</button>
+  <script>
+    fetch('data.json').then(r => r.text()).then(t => {
+      document.getElementById('json-box').value = t;
+    });
+    function saveData() {
+      alert('Copy this JSON and paste it into data.json in your GitHub repo.');
+    }
+  </script>
+</body>
+</html>

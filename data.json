@@ -1,0 +1,12 @@
+{
+  "services": [
+    { "id": 1, "name": "Signature Hair Styling", "cat": "Hair", "price": "From 500 ETB", "img": "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800" },
+    { "id": 2, "name": "Full Body Massage", "cat": "Spa", "price": "From 1200 ETB", "img": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800" },
+    { "id": 3, "name": "Luxury Gel Manicure", "cat": "Nails", "price": "From 400 ETB", "img": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800" }
+  ],
+  "gallery": [
+    "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=800",
+    "https://images.unsplash.com/photo-1516975080661-5a2a4b1c5c88?w=800",
+    "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800"
+  ]
+}
